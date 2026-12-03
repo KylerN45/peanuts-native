@@ -2003,7 +2003,7 @@ FRAME_STEP = PATCHES['FRAME_STEP']
 FS_STATE_OFF = 0
 RENDER_SCALE = 0   # 1 = the build has a render-scale stub (state +0x10): the fixups table says so (RENDER_SCALE), and the iOS launcher offers the setting (dm/games/settings.tsv)
 OOT_PATCHES = 0
-LIMIT_STATE = 0    # only expose the selected host limit; do not enable whole-vsync pacing
+LIMIT_STATE = 0    # expose the selected host limit without enabling whole-vsync pacing
 if BUILD_ID in FRAME_STEP and NAME == 'main':
     FS_STATE_OFF = KEY_PAGE_OFF + 0x4000
     if FAR:
@@ -2023,7 +2023,7 @@ if BUILD_ID in FRAME_STEP and NAME == 'main':
 if FS_STATE_OFF:   # the build's stubs (FRAME_STEP of its patch file)
     use_area(0); fs = types.SimpleNamespace(here=here, emit=emit, site=fs_site, put=fs_put, state=FS_STATE_OFF, render_scale=0,
                                            counter=lambda reg, off: emit_registered_gate('cntpct', reg, off),
-                                            build_id=MOD.build_id.hex(), oot_patches=0, limit_only=0)
+                                           build_id=MOD.build_id.hex(), oot_patches=0, limit_only=0)
     FRAME_STEP[BUILD_ID](fs); RENDER_SCALE = fs.render_scale; OOT_PATCHES = fs.oot_patches; LIMIT_STATE = fs.limit_only
 
 # ---- Spin waits (every module) ----

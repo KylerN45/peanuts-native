@@ -587,6 +587,7 @@ int dm_fps_limit_step(void) { return (dm_fps_state && !dm_fps_elapsed_step()) ||
 // The frame step's cap in the state page (+0, float; 0 = the stubs run the game's own logic): the frame rate cap (fps_target, the in-game panel's cap) and the frame limit's
 // step, whichever is lower. The stubs know 30 and 60 (several compare with 30.0): a 20 fps limit writes 30 there, and hle_nvn.c fps_step_cap takes the 20 from dm_fps_limit_step
 void dm_fps_step_fold(void) {
+    // Publish the selected cap before applying engine or thermal limits.
     if (dm_fps_limit_state) {
         int limit = atomic_load(&g_fps_limit);
         if (limit < 0) limit = fps_limit_start();

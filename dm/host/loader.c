@@ -286,7 +286,7 @@ static void read_layout(module_t *m, const char *dir) {
 // target, 0 = the game's own interval logic. The profile's fps_target, overridden by DM_FPS_TARGET (0, 30 or 60); the graphics layer decides the steps and paces presents
 // (hle_nvn.c fstep_tick)
 uint8_t *dm_fps_state;
-uint32_t *dm_fps_limit_state;
+uint32_t *dm_fps_limit_state;   // selected host cap, separate from dm_fps_state
 static const char *g_fps_mod;   // the module holding the state page (for the log)
 static unsigned g_oot_patches;
 static void install_fps_state(module_t *m) {

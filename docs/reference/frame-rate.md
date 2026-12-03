@@ -538,7 +538,7 @@ Frame pacing: the host's frame step, engine frame limiters, present intervals an
 
 - **Symptom:** at 30 fps, menu animations take twice as long as at 60 fps. The battle clock still runs at the correct speed.
 - **Cause:** the menu advances by frame count. A host cap changes the rate of presentation, but does not change the menu's animation step.
-- **Fix:** a build-specific rewriter patch can set `FRAME_STEP` with `limit_only`. The loader uses `FPS_LIMIT_STATE_OFF` to publish the selected host cap. It does not enable the host frame step or change the game's present interval. The value updates when the player changes the cap. A cap of zero means Game owned. Temporary thermal limits do not change this value.
+- **Fix:** a build-specific rewriter patch can set `limit_only` in its `FRAME_STEP` callback. The loader uses `FPS_LIMIT_STATE_OFF` to publish the selected host cap. It does not enable the host frame step or change the game's present interval. The value updates when the player changes the cap. A cap of zero means Game owned. Use this method only on profiles without `thermal_cap 1`: thermal throttling does not update the selected cap.
 - **Found on:** [Hyrule Warriors: Definitive Edition](../../dm/games/0100AE00096EA000/README.md), update 1.0.1, on an AYN Thor with Turnip 27.0.0-R2.
 
 ### A pace line's "submission start" that was the GPU (Android)
