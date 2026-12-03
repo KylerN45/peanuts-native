@@ -275,7 +275,7 @@ static void thermal_check(void) {
     dm_fps_state = NULL;
 }
 
-static void limit_state_check(void) {
+static void limit_state_check(void) {   // PEANUTS: selected cap without an engine frame step
     uint32_t selected = 0;
     dm_fps_limit_state = &selected;
     setenv("DM_FPS_LIMIT", "30", 1);
@@ -339,7 +339,7 @@ int main(void) {
     sead_rate_check();
     { pid_t p = fork(); assert(p >= 0); if (!p) { thermal_check(); _exit(0); } int status; assert(waitpid(p, &status, 0) == p); assert(WIFEXITED(status) && WEXITSTATUS(status) == 0); }   // PEANUTS: thermal_check
     { pid_t p = fork(); assert(p >= 0); if (!p) { step_check(); _exit(0); } int status; assert(waitpid(p, &status, 0) == p); assert(WIFEXITED(status) && WEXITSTATUS(status) == 0); }
-    { pid_t p = fork(); assert(p >= 0); if (!p) { limit_state_check(); _exit(0); } int status; assert(waitpid(p, &status, 0) == p); assert(WIFEXITED(status) && WEXITSTATUS(status) == 0); }
+    { pid_t p = fork(); assert(p >= 0); if (!p) { limit_state_check(); _exit(0); } int status; assert(waitpid(p, &status, 0) == p); assert(WIFEXITED(status) && WEXITSTATUS(status) == 0); }   // PEANUTS: limit_state_check
     // Each process starts the production one-time initialization with a fresh build and target.
     for (int i = 0; i < 23; i++) {   // PEANUTS: 23 (case 22, FC 27 1.8d.f570)
         pid_t p = fork(); assert(p >= 0);
